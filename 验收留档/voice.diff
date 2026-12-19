@@ -1,0 +1,91 @@
+--- a/web/voice.js
++++ b/web/voice.js
+@@ -3,7 +3,7 @@
+ (function (W) {
+   var h = W.h;
+   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+-  var rec = null, purpose = null, listening = false, gotFinal = false;
++  var rec = null, listening = false;
+ 
+   W.COMMANDS = {
+     partner: [
+@@ -41,26 +41,31 @@
+         return;
+       }
+       W.voice.stop();
+-      purpose = p || 'command';
++      // 弹窗内重按 F2 / Alt+V 只处理当前确认，不发起另一条指令。
++      var pending = W.pendingConfirm;
++      var purpose = pending ? 'confirm' : (p || 'command');
+       W.voice.target = target || null;
+-      gotFinal = false;
++      var gotFinal = false;
+       W.stopSpeaking();
+-      rec = new SR();
++      var session = new SR();
++      rec = session;
+       rec.lang = 'zh-CN';
+       rec.interimResults = true;
+       rec.continuous = false;
+       rec.maxAlternatives = 1;
+       rec.onresult = function (ev) {
+-        var text = '', final = false;
+-        for (var i = ev.resultIndex; i < ev.results.length; i++) {
++        if (session !== rec || gotFinal || pending !== W.pendingConfirm) return;
++        var text = '', final = ev.results.length > 0;
++        for (var i = 0; i < ev.results.length; i++) {
+           text += ev.results[i][0].transcript;
+-          if (ev.results[i].isFinal) final = true;
++          if (!ev.results[i].isFinal) final = false;
+         }
+         var heard = W.$('#heard');
+         if (heard) heard.textContent = '听到：' + text;
+-        if (final) { gotFinal = true; handleHeard(text.trim()); }
++        if (final) { gotFinal = true; handleHeard(text.trim(), purpose); }
+       };
+       rec.onerror = function (ev) {
++        if (session !== rec) return;
+         var map = {
+           'not-allowed': '没有麦克风权限。请在地址栏左侧允许使用麦克风，或者直接打字输入指令。',
+           'service-not-allowed': '浏览器没有开放语音识别服务。可以直接打字输入指令。',
+@@ -73,21 +78,33 @@
+         if (msg) W.announce(msg, { assertive: true });
+         setMic(false);
+       };
+-      rec.onend = function () { setMic(false); if (purpose === 'confirm' && !gotFinal && W.pendingConfirm) W.announce('没听清，请按确认或取消按钮。'); };
+-      try { rec.start(); setMic(true); W.announce(purpose === 'dictation' ? '请说你的可工作时段' : '请说指令'); }
+-      catch (e) { setMic(false); }
++      rec.onend = function () {
++        if (session !== rec) return;
++        rec = null;
++        setMic(false);
++        if (purpose === 'confirm' && !gotFinal && W.pendingConfirm) W.announce('没听清，请按 F2 重试或使用确认、取消按钮。');
++      };
++      try {
++        rec.start(); setMic(true);
++        W.announce(purpose === 'confirm' ? '请说确认或取消' : (purpose === 'dictation' ? '请说你的可工作时段' : '请说指令'));
++      } catch (e) { rec = null; setMic(false); }
+     },
+     stop: function () { if (rec) { try { rec.abort(); } catch (e) { /* 忽略 */ } } rec = null; setMic(false); },
+     toggle: function (p, target) { if (listening) W.voice.stop(); else W.voice.listen(p, target); },
+     target: null
+   };
+ 
+-  function handleHeard(text) {
++  function handleHeard(text, purpose) {
+     if (!text) return;
+     if (purpose === 'confirm') {
+-      if (/确认|确定|是的|好的|^好|^对|没错|可以/.test(text)) { if (W.pendingConfirm) W.pendingConfirm(true); }
+-      else if (/取消|不要|不用|算了|^不/.test(text)) { if (W.pendingConfirm) W.pendingConfirm(false); }
+-      else W.announce('没听清「' + text + '」，请说确认或取消。');
++      if (!W.pendingConfirm) return;
++      // 只有完整、明确的肯定答复或本次按钮文字才提交；疑问和不匹配的动作都不提交。
++      var reply = text.replace(/\s/g, '').replace(/[。！!.,，]+$/, '');
++      var label = W.$('#confirm-ok').textContent.trim();
++      if (/不|别|算了|^否$|^取消|[，,]取消$/.test(reply)) W.pendingConfirm(false);
++      else if (/^(确认|确定|是的|是|好的|好|对|没错|可以)$/.test(reply) ||
++               (label.indexOf('确认') === 0 && reply === label)) W.pendingConfirm(true);
++      else W.announce('没听清「' + text + '」，请按 F2 重试或使用确认、取消按钮。');
+       return;
+     }
+     if (purpose === 'dictation' && W.voice.target) {

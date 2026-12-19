@@ -1,0 +1,228 @@
+无界咖啡馆 · 远程上岗排班（SAIG #34）测试记录
+生成时间：2026-12-19 10:23（北京时间）
+环境：Windows 11 · Python 3.13.16 · 无头 Edge（无头模式） · Node v22.23.2
+全部数据为虚构演示数据。AI 使用云端 OpenAI 兼容网关，未使用本地模型。
+
+========================================================================
+一、单元与接口测试（python -B -X utf8 -m unittest discover -s tests -v）
+========================================================================
+test_all_fail (test_ai.ClientTest.test_all_fail) ... ok
+test_disabled_or_unconfigured (test_ai.ClientTest.test_disabled_or_unconfigured) ... ok
+test_fallback_order (test_ai.ClientTest.test_fallback_order) ... ok
+test_numbers_in (test_ai.ClientTest.test_numbers_in) ... ok
+test_phrase_guard (test_ai.ClientTest.test_phrase_guard) ... ok
+test_status_never_contains_key (test_ai.ClientTest.test_status_never_contains_key) ... ok
+test_variants (test_ai.ParseJsonTest.test_variants) ... ok
+test_in_page_links_resolve (test_frontend.RouteTableTest.test_in_page_links_resolve) ... ok
+test_router_and_nav_read_the_same_table (test_frontend.RouteTableTest.test_router_and_nav_read_the_same_table) ... ok
+test_routes_are_complete_and_unique (test_frontend.RouteTableTest.test_routes_are_complete_and_unique) ... ok
+test_every_script_is_loaded (test_frontend.StaticAssetTest.test_every_script_is_loaded) ... ok
+test_index_references_are_whitelisted (test_frontend.StaticAssetTest.test_index_references_are_whitelisted) ... ok
+test_after_and_whole_day (test_intents.AvailabilityTest.test_after_and_whole_day) ... ok
+test_half_hours_and_exclusion (test_intents.AvailabilityTest.test_half_hours_and_exclusion) ... ok
+test_others_none (test_intents.AvailabilityTest.test_others_none) ... ok
+test_ranges_and_negation (test_intents.AvailabilityTest.test_ranges_and_negation) ... ok
+test_manager_commands (test_intents.CommandTest.test_manager_commands) ... ok
+test_partner_commands (test_intents.CommandTest.test_partner_commands) ... ok
+test_question_is_not_an_action (test_intents.CommandTest.test_question_is_not_an_action) ... ok
+test_unknown_goes_to_ai (test_intents.CommandTest.test_unknown_goes_to_ai) ... ok
+test_questions (test_intents.QuestionTest.test_questions) ... ok
+test_focus_contrast_motion (test_language.AccessibilityStaticTest.test_focus_contrast_motion) ... ok
+test_landmarks_and_live_regions (test_language.AccessibilityStaticTest.test_landmarks_and_live_regions) ... ok
+test_no_inline_handlers_or_styles_in_html (test_language.AccessibilityStaticTest.test_no_inline_handlers_or_styles_in_html) ... ok
+test_voice_and_keyboard (test_language.AccessibilityStaticTest.test_voice_and_keyboard) ... ok
+test_no_banned_words_in_ui_text (test_language.LanguageTest.test_no_banned_words_in_ui_text) ... ok
+test_no_gendered_pronoun_for_partners (test_language.LanguageTest.test_no_gendered_pronoun_for_partners) ... ok
+test_partner_data_has_no_health_fields (test_language.LanguageTest.test_partner_data_has_no_health_fields) ... ok
+test_flow_and_errors (test_payroll.ClockFlowTest.test_flow_and_errors) ... ok
+test_pending_resolve (test_payroll.ClockFlowTest.test_pending_resolve) ... ok
+test_amount_round_half_up_to_fen (test_payroll.SessionPayTest.test_amount_round_half_up_to_fen) ... ok
+test_end_before_start_rejected (test_payroll.SessionPayTest.test_end_before_start_rejected) ... ok
+test_open_break_is_closed_at_clock_out (test_payroll.SessionPayTest.test_open_break_is_closed_at_clock_out) ... ok
+test_reference_case (test_payroll.SessionPayTest.test_reference_case) ... ok
+test_round_half_up_to_minute (test_payroll.SessionPayTest.test_round_half_up_to_minute) ... ok
+test_several_breaks_share_one_15_minute_allowance (test_payroll.SessionPayTest.test_several_breaks_share_one_15_minute_allowance) ... ok
+test_short_break_fully_paid (test_payroll.SessionPayTest.test_short_break_fully_paid) ... ok
+test_csv_totals (test_payroll.StatementTest.test_csv_totals) ... ok
+test_lines_totals_and_status (test_payroll.StatementTest.test_lines_totals_and_status) ... ok
+test_off_schedule_flag (test_payroll.StatementTest.test_off_schedule_flag) ... ok
+test_pending_rule (test_payroll.StatementTest.test_pending_rule) ... ok
+test_length (test_scheduler.CheckShiftTest.test_length) ... ok
+test_outside_availability (test_scheduler.CheckShiftTest.test_outside_availability) ... ok
+test_overlap_rest_daily_weekly (test_scheduler.CheckShiftTest.test_overlap_rest_daily_weekly) ... ok
+test_untrained (test_scheduler.CheckShiftTest.test_untrained) ... ok
+test_valid (test_scheduler.CheckShiftTest.test_valid) ... ok
+test_all_hard_constraints_pass_independent_check (test_scheduler.SchedulerTest.test_all_hard_constraints_pass_independent_check) ... ok
+test_coverage_and_fairness (test_scheduler.SchedulerTest.test_coverage_and_fairness) ... ok
+test_deterministic (test_scheduler.SchedulerTest.test_deterministic) ... ok
+test_every_shift_inside_own_availability (test_scheduler.SchedulerTest.test_every_shift_inside_own_availability) ... ok
+test_explanation_only_uses_real_facts (test_scheduler.SchedulerTest.test_explanation_only_uses_real_facts) ... ok
+test_gaps_listed_with_explained_candidates (test_scheduler.SchedulerTest.test_gaps_listed_with_explained_candidates) ... ok
+test_locked_shifts_kept_and_no_new_shift_before_cutoff (test_scheduler.SchedulerTest.test_locked_shifts_kept_and_no_new_shift_before_cutoff) ... ok
+test_training_unlocks_station_and_improves_coverage (test_scheduler.SchedulerTest.test_training_unlocks_station_and_improves_coverage) ... ok
+test_untrained_partner_is_never_scheduled (test_scheduler.SchedulerTest.test_untrained_partner_is_never_scheduled) ... ok
+test_ai_availability_validated (test_server.ServerTest.test_ai_availability_validated) ... ok
+test_ai_explanation_guards (test_server.ServerTest.test_ai_explanation_guards) ... ok
+test_ai_intent_and_fallbacks (test_server.ServerTest.test_ai_intent_and_fallbacks) ... ok
+test_ask_with_ai_off (test_server.ServerTest.test_ask_with_ai_off) ... ok
+test_availability_needs_confirmation_and_consent (test_server.ServerTest.test_availability_needs_confirmation_and_consent) ... ok
+test_cross_origin_post_rejected (test_server.ServerTest.test_cross_origin_post_rejected) ... ok
+test_permissions (test_server.ServerTest.test_permissions) ... ok
+test_static_and_headers (test_server.ServerTest.test_static_and_headers) ... ok
+test_swap_refused_with_reasons (test_server.ServerTest.test_swap_refused_with_reasons) ... ok
+Ran 64 tests in 5.900s
+OK
+退出码：0
+
+========================================================================
+二、排班核验（全新演示数据，独立核验代码 checks.py 逐班检查）
+========================================================================
+排班周：本周 · 12月14日–12月20日；班次 89 个；伙伴 20 位（其中 1 位培训未完成，不参与排班）
+  ✓ 在本人可工作时段内：89/89
+  ✓ 已完成这个岗位需要的培训：89/89
+  ✓ 在营业时间内：89/89
+  ✓ 班次时长合规：89/89
+  ✓ 同一时间没有别的班：89/89
+  ✓ 两个班之间留够本人需要的休息：89/89
+  ✓ 不超过本人每天上限：89/89
+  ✓ 不超过本人每周上限：89/89
+  需求覆盖：260.5 / 269 小时 = 96.8%；超出需求 10.5 小时
+  目标工时完成率（已完成培训的伙伴）：60%–125%
+  缺口与可顶班人选：
+    - 周一 迎宾点单 16:00–18:00 缺 1 人（演示时钟之前，已过去）
+    - 周六 吧台机械臂 13:00–17:00 缺 1 人
+        · 高书宁：完成「吧台机械臂流程」培训后可排
+    - 周日 吧台机械臂 15:00–16:00 缺 1 人
+        · 暂时没有可顶班的人（在时段内、已培训、没有别的班、还有余量的伙伴都已排满）
+    - 周日 吧台机械臂 16:00–16:30 缺 2 人
+        · 暂时没有可顶班的人（在时段内、已培训、没有别的班、还有余量的伙伴都已排满）
+    - 周日 吧台机械臂 16:30–17:00 缺 1 人
+        · 暂时没有可顶班的人（在时段内、已培训、没有别的班、还有余量的伙伴都已排满）
+  确定性：同一输入排两次，指纹 bc3bdf8c3aa2 / bc3bdf8c3aa2，一致
+  培训影响排班：吴子默完成「吧台机械臂流程」后，下周排班提示需要重排（True）；重排前覆盖 96.8%（5 段缺口）→ 重排后 98.3%（3 段），8 项核验 全部通过
+  重排本周：演示时钟 周六 13:52 之前开始的 66 个班保持不变，之后的重排；8 项核验 全部通过
+
+========================================================================
+三、计时结算核对（规则见结算单页面；以下数字由 payroll.py 计算，与手算一致）
+========================================================================
+  规则：计时以服务器时间为准，按秒累计；每一段上岗在结算时四舍五入到整分钟。
+  规则：每段上岗中，累计休息的前 15 分钟照常计薪；超出 15 分钟的部分不计薪。
+  规则：金额 = 计薪分钟 × 时薪 ÷ 60，四舍五入到分。每一行先算到分，合计等于各行相加。
+  规则：培训按课程标准时长计薪，每门课只计一次，记在完成打卡的那一天。
+  规则：上岗超过 12 小时没有下岗，或过了当天 24 点仍未下岗，这一段标为「待店长确认」，不自动计薪；店长填写实际下岗时间后才计入。
+  规则：排班外上岗照常计薪，结算单上注明「排班外」，方便店长核对。
+  规则：结算周期为周一 00:00 到周日 24:00（北京时间），按上岗时间所在的日期归入。
+  手算对照：
+    1) 09:58:20 上岗，10:30:00–10:50:30 休息，12:18:50 下岗，时薪 26：总长 8430 秒，休息 1230 秒（带薪 900、不计薪 330），计薪 8100 秒 = 135 分 → 135 × 26 ÷ 60 = 58.50 元（测试 test_reference_case）
+    2) 14:00–17:00，两次各休息 10 分钟，时薪 27：休息合计 20 分钟，带薪 15、不计薪 5 → 175 分 → 78.75 元
+    3) 四舍五入：29 秒 → 0 分，30 秒 → 1 分；1 分 × 26 ÷ 60 = 0.43 元，2 分 → 0.87 元，15 分 × 26.5 ÷ 60 = 6.625 → 6.63 元
+    4) 培训「吧台机械臂流程」标准 40 分 × 26 ÷ 60 = 17.33 元；一周合计 58.50 + 52.00 + 17.33 = 127.83 元，等于各行相加
+    5) 1 点上岗、13:01 仍未下岗 → 待店长确认，不计入；店长填写实际下岗时间后计入
+  浏览器实测（演示时钟）：林小禾 13:52 上岗 → 快进 1 小时 → 开始休息 → 快进 30 分钟 → 结束休息 → 快进 1 小时 → 下岗
+    页面提示：已下岗，时间 16:22。这段计薪 2 小时 15 分，金额 58.50 元。
+    结算单最后一行：12月19日 周六 上岗 13:52 16:22 30 分（15 / 15） 135 分 58.50 已计入 · 演示时钟 · 查看计算 135 分 × 26 元/时 ÷ 60 = 58.50 元
+    核对：总长 150 分，休息 30 分（带薪 15、不计薪 15）→ 计薪 135 分 × 26 ÷ 60 = 58.50 元 ✓
+  忘记下岗：待确认（忘记下岗） · 1 段 → 已确认：王安然 12月18日 周五 17:02–21:00，计薪 237 分钟，102.70 元。
+    核对：17:02 到 21:00 共 238 分，其中 1 分为超出带薪休息的部分、不计薪 → 计薪 237 分 × 26 ÷ 60 = 102.70 元 ✓
+  上周全部伙伴结算合计 7312.67 元（20 人；CSV 末行合计与各人合计相加一致，见 test_csv_totals）
+
+========================================================================
+四、读屏与键盘（无头 Edge 经 Chrome DevTools 协议导出的无障碍树与焦点顺序）
+========================================================================
+  浏览器能力：语音识别 无，语音合成 无，原生对话框 无，页面语言 
+  选择身份页：共 14 个可读节点；alert 1，banner 1，button 5，contentinfo 1，heading1 1，link 1，main 1，region 2，status 1
+      banner       
+      status       
+      alert        
+      main         
+      contentinfo  
+      heading1     选择身份
+  伙伴「今天」页：共 40 个可读节点；alert 1，banner 1，button 11，contentinfo 1，group 2，heading1 1，heading2 3，link 12，list 2，main 1，navigation 1，region 3，status 1
+      banner       
+      navigation   主导航
+      status       
+      alert        
+      main         
+      contentinfo  
+      heading1     下午好，林小禾
+      heading2     今日班次已结束
+      heading2     今天的班 查看排班
+      heading2     小界 · 语音助手
+  店长「排班」页：共 75 个可读节点；alert 1，banner 1，button 30，contentinfo 1，group 3，heading1 1，heading2 3，heading3 3，link 7，list 7，main 1，navigation 1，region 5，status 1，tab 7，table 1，tablist 1，tabpanel 1
+      banner       
+      navigation   主导航
+      status       
+      alert        
+      main         
+      contentinfo  
+      heading1     排班 · 本周 · 12月14日–12月20日
+      heading2     第 1 步： 每日排班 生成于 12-19 13:52
+      tablist      选择星期
+      heading2     第 2 步： 缺口与可顶班人选
+      heading2     第 3 步： 工时与公平
+      heading3     迎宾点单 · 需要：09:00–11:00 1 人，11:00–19:00 2 人，19:00–21:00 1 人
+      heading3     送餐 · 需要：10:00–20:00 1 人
+      heading3     吧台机械臂 · 需要：09:00–12:00 1 人，12:00–17:00 2 人，17:00–21:00 1 人
+  纯键盘走查（伙伴「今天」页，从页首连续按 Tab，记录读屏会读到的角色和名称）：
+    Tab  1：link · 查看排班
+    Tab  2：button · 开始上岗
+    Tab  3：link · 本周已计收入 ¥428.57 时薪 ¥26
+    Tab  4：link · 本周计薪时长 16 小时 29 分 含培训 0 分钟
+    Tab  5：link · 培训进度 4 / 5 下一门 · 送餐机器人路线
+    Tab  6：link · 查看排班
+    Tab  7：button · 为什么排我这个班
+    Tab  8：button · 打开助手
+    Tab  9：button · 快进 30 分钟
+    Tab 10：button · 快进 1 小时
+    Tab 11：button · 快进 2 小时
+    Tab 12：button · 恢复真实时间
+    Tab 13：none · None
+    Tab 14：link · 跳到主要内容
+    Tab 15：button · 新手引导
+    Tab 16：button · 语音助手 F2
+  焦点在「开始上岗」按钮时按回车 → 状态变为「上岗中」，按钮组自动变成「开始休息」等，焦点留在按钮组上
+  手机宽度 390 像素：横向溢出 0 像素
+  其余：每页切换后焦点移到标题并播报；对话框打开时焦点在「确认」，Esc 取消；字号 100/150/200% 与高对比见截图 03、06；大字时排班时间轴自动改为按时间顺序的清单。
+  新手引导（右上角「新手引导」）：role=dialog，焦点圈定在卡片内，Esc 退出，方向键翻步；回归结果见前端验收记录。
+  控制台报错与警告：AI 开 0 条，AI 关 0 条
+
+========================================================================
+五、AI 开 / 关两条路径（同一套页面，同一份数据）
+========================================================================
+  AI 开（主模型 deepseek-v4.1-flash-1214）：
+    · 指令：我今天几点上班：{"result": "理解为：今天的班 \n≡\n理解指令：由规则完成", "msg": "今天的班：吧台机械臂 12:00–15:00。"}
+    · 上岗（指令 + 确认）：{"confirm": "要上岗吗？", "state": "上岗中", "msg": "已上岗，时间 13:52。今天的班：吧台机械臂 12:00–15:00。"}
+    · 指令：这周挣了多少：{"result": "理解为：本周收入 \n≡\n理解指令：由规则完成", "msg": "本周已计入 16 小时 29 分，合计 428.57 元。"}
+    · 一句话整理可工作时段（完整流程）：{"preview": "请确认：保存后是这样 ✦ 整理时段：由 AI · deepseek-v4.1-flash-1214 完成 复述：周一到周三下午两点到六点、周五上午九点到十二点可工作，周末不行。 整理后的可工作时段（尚未保存） 周一 14:00–18:00 将修改 周二 14:00–18:00 将修改 周三 14:00–18:00 将修改 周四 13:00–19:00 没提到，保持原样 周五 09:00–12:00 将修改 周六 不排班 将修改 周日 不排班 不变 确认保存 放弃"}
+    · 班次详情：{"why": "你问的这个班 09:00–12:00 在邓晓溪周日可工作时段 09:00–12:00 内，周日 09:00–12:00「迎宾点单」需要 1–2 人。邓晓溪已完成「迎宾点单」需要的「远程操控入门」、「服务沟通与礼仪」、「安全与应急」。邓晓溪选过偏好这个岗位或这个时段，同等条件下先排邓晓溪；这个班 3 小时，邓晓溪当天共 3 小时（上限 3），本周共 9 小时（上限 15），连续不超过 180 分钟。", "badChoice": "✗ 林小禾：在本人可工作时段内：本人周日没有填写可工作时段", "swapResult": "换班未通过核验，没有保存。\n\n✗ 在本人可工作时段内：本人周日没有填写可工作时段"}
+    · 店长问答（完整流程）：{"answer": "回答 理解为：谁能顶班 · 周二 · 13:00–18:00 · 迎宾点单 ✦ 理解问题：由 AI · deepseek-v4.1-flash-1214 完成 周二 13:00–18:00「迎宾点单」能顶班的有 2 位。孙若谷可在 13:00–17:00 顶班，王安然可在 17:00–18:00 顶班。 ✦ 组织回答：由 AI · deepseek-v4.1-flash-1214 完成 查看当日排班与缺口 依据（程序从数据里算出，共 2 条） 王安然：周二 17:00–18:00 有空，可上迎宾点单，本周已排 15 小时，还能再排 5 小时 孙若谷：周二 13:00–17:00 有空，可上迎宾点单，本周已排 22 小时，还能再排 8 小时"}
+    · 培训打卡完成：{"result": "✓ 「吧台机械臂流程」完成打卡，时间 16:22，按标准时长 40 分钟计入本周结算。已解锁岗位：吧台机械臂。店长重新排班时会把你算进去。\n\n查看岗位解锁进度"}
+    · 培训后重排下周：{"staleBanner": true, "before": "!需求覆盖 96.8%（260.5 / 269 小时）；还有 5 段没排满，见下方", "after": "!需求覆盖 98.3%（264.5 / 269 小时）；还有 3 段没排满，见下方"}
+  AI 关（--no-ai 启动，全部由规则完成）：
+    · AI 关闭：指令：{"chip": "AI 已关闭 · 全部由规则完成", "unknown": "没听懂「我想请个假」 \n≡\n理解指令：由规则完成（AI 已关闭）", "known": "理解为：今天的班 \n≡\n理解指令：由规则完成"}
+    · AI 关闭：一句话整理时段：{"preview": "请确认：保存后是这样 ≡ 整理时段：由规则完成（AI 已关闭） 整理后的可工作时段（尚未保存） 周一 19:00–21:00 将修改 周二 19:00–21:00 将修改 周三 19:00–21:00 将修改 周四 19:00–21:00 将修改 周五 19:00–21:00 将修改 周六 10:00–16:00 没提到，保持原样 周日 09:00–21:00 将修改 确认保存 放弃"}
+    · AI 关闭：为什么排我这个班：{"why": "你填的周一可工作时段是 13:00–19:00，这个班 16:00–19:00 在其中。你已完成「吧台机械臂」需要的「远程操控入门」、「吧台机械臂流程」、「安全与应急」。周一 16:00–19:00「吧台机械臂」需要 1 人。你选过偏好这个岗位或这个时段，同等条件下先排你。这个班 3 小时；你当天共 3 小时（上限 5），本周共 17 小时（上限 24），连续不超过 180 分钟。 ≡ 说明文字：由规则完成（AI 已关闭） 依据（程序核对过的事实）"}
+    · AI 关闭：店长问答：{"answer": "回答 理解为：谁能顶班 · 周二 · 13:00–18:00 · 迎宾点单 ≡ 理解问题：由规则完成（AI 已关闭） 周二 13:00–18:00「迎宾点单」能顶班的有 2 位：孙若谷（13:00–17:00）、王安然（17:00–18:00）。 ≡ 组织回答：由规则完成（AI 已关闭） 查看当日排班与缺口 依据（程序从数据里算出，共 2 条） 王安然：周二 17:00–18:00 有空，可上迎宾点单，本周已排 15 小时，还能再排 5 小时 孙若谷：周二 13:00–17:00 有空，可上迎宾点单，本周已排 22 小时，还能再排 8 小时"}
+  兜底与校验（单元测试覆盖）：主模型超时自动换备用；意图不在清单、时段格式不对、出现事实之外的数字、使用「他/她」、出现禁用词 → 弃用 AI 结果改由规则完成，并在页面写明原因。
+
+========================================================================
+六、截图（交付资料/截图/）
+========================================================================
+  00_选择身份_20位虚构伙伴.png
+  01_排班总览_8项核验全部通过.png
+  02_每日排班时间轴_缺口醒目.png
+  03_伙伴今天_大字_语音指令上岗先确认.png
+  04_培训打卡_完成后解锁吧台岗位.png
+  05_结算单_逐行明细与结算规则.png
+  06_高对比_特大字_伙伴今天.png
+  07_班次详情_为什么这样排与换班核验.png
+  08_手机版_伙伴今天.png
+  09_店长问答_AI理解问题_程序给出依据.png
+  10_一句话说时段_确认后才保存.png
+  11_结算_待确认忘记下岗.png
+  12_培训后重排下周_缺口减少.png
+  13_AI关闭时由规则回答.png
+  14_缺口与可顶班人选.png
+  15_伙伴今天_上岗中.png
+
+说明：无头浏览器无法使用麦克风，语音识别这一步用同一条处理链路的文字输入代替（「说或输入指令」框）；F2 / Alt+V 快捷键、识别结果的处理与朗读代码由静态测试检查，实机演示请使用 Edge 或 Chrome 并允许麦克风。

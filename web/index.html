@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN" data-font="100" data-contrast="normal" data-motion="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>无界咖啡馆 · 远程工作台</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+<script src="/core.js" defer></script>
+<script src="/ui.js" defer></script>
+<script src="/voice.js" defer></script>
+<script src="/partner.js" defer></script>
+<script src="/manager.js" defer></script>
+<script src="/app.js" defer></script>
+<script src="/tour.js" defer></script>
+</head>
+<body data-role="guest">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar">
+  <div class="mast">
+    <div class="brand">
+      <img src="/favicon.svg" alt="" width="48" height="48">
+      <div><span class="brand-name">无界咖啡馆</span><span class="brand-sub" aria-hidden="true">WUJIE CAFÉ</span></div>
+    </div>
+    <div class="utility">
+      <button type="button" id="open-tour"><span>新手引导</span></button>
+      <button type="button" id="open-voice" aria-expanded="false" aria-controls="speech"><span>语音助手</span><kbd>F2</kbd></button>
+      <button type="button" id="open-tools" aria-expanded="false" aria-controls="tools"><span>无障碍设置</span></button>
+    </div>
+    <div class="who" id="who"></div>
+  </div>
+  <section class="assist" aria-label="语音、指令与显示工具">
+    <div id="speech" class="flyout" hidden>
+      <div class="panel-head"><strong>小界 · 语音助手</strong><button type="button" class="close-panel">关闭</button></div>
+      <form class="cmdform" id="cmdform" role="search" aria-label="说或输入指令">
+        <label for="cmd">说或输入指令</label>
+        <div class="cmdrow">
+          <input id="cmd" type="text" maxlength="120" autocomplete="off" aria-describedby="cmd-help">
+          <button type="submit" class="primary">执行</button>
+          <button type="button" class="mic" id="mic" aria-pressed="false" aria-keyshortcuts="F2 Alt+V" data-idle="说话（F2）"><span class="mic-label">说话（F2）</span></button>
+        </div>
+        <p id="cmd-help" class="meta">按 F2 或 Alt+V 开始说话，再按一次停止。</p>
+        <div id="quick" class="row"></div>
+        <p class="cmd-out" id="cmd-out"></p>
+        <span id="ai-chip" class="meta"></span>
+        <span class="sr-only" id="heard" aria-hidden="true"></span>
+        <span class="sr-only" id="voice-state" role="status"></span>
+      </form>
+    </div>
+    <div class="flyout" id="tools" hidden>
+      <div class="panel-head"><strong>显示与朗读</strong><button type="button" class="close-panel">关闭</button></div>
+      <div class="tools" role="group" aria-label="显示工具">
+        <div class="seg" role="group" aria-label="字号">
+          <button type="button" data-pref="font" data-value="100">标准字</button>
+          <button type="button" data-pref="font" data-value="150">大字</button>
+          <button type="button" data-pref="font" data-value="200">特大字</button>
+        </div>
+        <button type="button" data-pref="contrast" data-value="high" id="btn-contrast">高对比</button>
+        <button type="button" id="btn-read">朗读本页</button>
+        <button type="button" id="btn-speak" aria-pressed="false">自动朗读：关</button>
+      </div>
+    </div>
+  </section>
+</header>
+<nav class="nav" id="nav" aria-label="主导航" hidden></nav>
+<div class="msgbar" hidden><span aria-hidden="true" id="msgtext"></span><button type="button" aria-label="关闭提示">×</button></div>
+<div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="alert" class="sr-only" role="alert" aria-atomic="true"></div>
+<main id="main" tabindex="-1"></main>
+<footer class="foot" id="foot">
+  <p>无界咖啡馆 · 演示环境　所有伙伴、排班、计时与工资均为虚构数据</p>
+  <div class="democlock" id="democlock" hidden></div>
+</footer>
+<dialog id="confirm" aria-labelledby="confirm-text" aria-describedby="confirm-hint">
+  <p id="confirm-text" class="lead"></p>
+  <p id="confirm-hint" class="meta"></p>
+  <div class="row">
+    <button type="button" id="confirm-ok" class="primary big">确认</button>
+    <button type="button" id="confirm-no" class="big">取消</button>
+  </div>
+</dialog>
+<dialog id="sheet" aria-labelledby="sheet-title" class="sheet">
+  <div class="sheet-head">
+    <h2 id="sheet-title"></h2>
+    <button type="button" id="sheet-close">关闭</button>
+  </div>
+  <div id="sheet-body"></div>
+</dialog>
+</body>
+</html>

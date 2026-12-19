@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>无界咖啡馆 · 远程上岗排班 · 一页说明</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm; }
+  :root { --ink: #1d1712; --muted: #5b5048; --line: #d9cfc4; --brand: #6a3b1f; --teal: #0b5f5a; --bg: #fbf7f1; --ok: #1d6b34; }
+  * { box-sizing: border-box; }
+  html { background: #fff; }
+  body { margin: 0 auto; max-width: 186mm; color: var(--ink); font: 9.1pt/1.43 "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; border-bottom: 2.5px solid var(--brand); padding-bottom: 2.5mm; margin-bottom: 3mm; }
+  h1 { font-size: 16pt; margin: 0; color: var(--brand); letter-spacing: .5px; }
+  .sub { margin: .6mm 0 0; color: var(--muted); }
+  .tag { text-align: right; color: var(--muted); font-size: 8.6pt; line-height: 1.45; white-space: nowrap; }
+  .tag b { color: var(--ink); }
+  .lead { font-size: 9.8pt; margin: 0 0 2.4mm; }
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2mm; margin: 0 0 2.4mm; }
+  .kpi { border: 1px solid var(--line); border-radius: 2.5mm; padding: 1.4mm 2mm; background: var(--bg); }
+  .kpi b { display: block; font-size: 12.5pt; color: var(--brand); line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .kpi span { font-size: 8pt; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2mm 3.5mm; }
+  section { border: 1px solid var(--line); border-radius: 2.5mm; padding: 1.8mm 2.6mm 2mm; break-inside: avoid; }
+  h2 { font-size: 10.6pt; margin: 0 0 1.2mm; color: var(--teal); }
+  h2 .pts { float: right; font-size: 8.4pt; color: var(--muted); font-weight: 600; }
+  ul { margin: 0; padding-left: 4.2mm; }
+  li { margin: .2mm 0; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 2.4mm 0 2mm; }
+  figure { margin: 0; border: 1px solid var(--line); border-radius: 2mm; overflow: hidden; }
+  figure img { display: block; width: 100%; height: 32mm; object-fit: cover; object-position: top; }
+  figcaption { font-size: 8pt; color: var(--muted); padding: .8mm 2mm; background: var(--bg); }
+  .run { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3.5mm; margin-top: 0; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.4pt; background: var(--bg); padding: 0 1mm; border-radius: 1mm; }
+  footer { margin-top: 2mm; padding-top: 1.2mm; border-top: 1px solid var(--line); color: var(--muted); font-size: 8pt; }
+  .ok { color: var(--ok); font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>无界咖啡馆 · 远程上岗排班</h1>
+    <p class="sub">SAIG 订单 #34　助残机器人咖啡厅远程上岗排班　·　T06 社区与本地服务　·　B 级 60 分</p>
+  </div>
+  <div class="tag"><b>本机运行</b> 双击「启动无界排班.cmd」<br>http://127.0.0.1:8834/<br>Python 3.10+ 标准库，无需安装依赖</div>
+</header>
+
+<p class="lead">虚构的机器人咖啡馆里，伙伴在家远程操控门口迎宾点单、送餐、吧台机械臂。工具按<b>每个人自己填的可工作时段</b>自动排一周的班，提供<b>培训打卡、上岗计时与结算</b>，并且<b>读屏、大字、语音</b>都能完整操作；每页开头写明这一页做什么、下一步点哪里，右上角「新手引导」按角色一步步带路。20 位伙伴和全部数据均为虚构。</p>
+
+<div class="kpis">
+  <div class="kpi"><b>89/89</b><span>班次在本人可工作时段内（8 项核验全部通过）</span></div>
+  <div class="kpi"><b>96.8%→98.3%</b><span>需求覆盖：一位伙伴完成吧台培训后重排</span></div>
+  <div class="kpi"><b>58.50 元</b><span>135 分 × 26 元/时 ÷ 60，逐行可核对</span></div>
+  <div class="kpi"><b>64 项</b><span>单元与接口测试全部通过</span></div>
+  <div class="kpi"><b>0</b><span>真实浏览器走查中的控制台报错</span></div>
+</div>
+
+<div class="grid">
+  <section>
+    <h2>排班满足每人时段 <span class="pts">30 分</span></h2>
+    <ul>
+      <li>8 条硬约束：本人时段内、已培训、营业时间内、班长合规、不重叠、留够休息、不超每天/每周上限。</li>
+      <li>排完由<b>另一套独立代码</b>逐班核验，页面直接显示「89/89」。</li>
+      <li>确定性：先排最难排的时段，缺口处局部回溯，三种公平分档取最优。</li>
+      <li>排不满如实列出，并给出可顶班人选和原因（完成培训后可排、需本人同意加时等）。</li>
+      <li>店长可改需求、代改时段（须勾选已征得本人同意）、手动换班，全部重新核验。</li>
+    </ul>
+  </section>
+  <section>
+    <h2>计时结算正确 <span class="pts">25 分</span></h2>
+    <ul>
+      <li>大按钮上岗 / 休息 / 下岗，服务器时间按秒累计，每段四舍五入到分钟。</li>
+      <li>每段累计休息前 15 分钟带薪；金额四舍五入到分，合计等于各行相加。</li>
+      <li>培训按标准时长计薪；忘记下岗标为待确认，店长填实际时间后才计入。</li>
+      <li>结算规则写在页面上，每行附计算式，可导出 CSV；演示时钟可快进，当场出结果。</li>
+    </ul>
+  </section>
+  <section>
+    <h2>读屏和语音操作可用 <span class="pts">25 分</span></h2>
+    <ul>
+      <li>地标、标题层级、表格标题、表单标签、实时播报、对话框焦点、跳到主要内容。</li>
+      <li>全键盘可用、焦点清晰；字号 100/150/200%、高对比、减少动效、Windows 高对比。</li>
+      <li>F2 说「上岗」「今天的班」「本周收入」，结果朗读；关键操作先确认。</li>
+      <li>清单外的说法交给 AI 理解，AI 不可用时由规则处理。</li>
+      <li>每页一句说明加「下一步」行动条；伙伴导航按「上班 / 成长 / 收入 / 我的」分组；新手引导可用键盘翻步、Esc 退出。</li>
+    </ul>
+  </section>
+  <section>
+    <h2>AI 与红线 <span class="pts">说明 20 分</span></h2>
+    <ul>
+      <li>云端模型 deepseek-v4.1-flash-1214（备用 deepseek-v4.1-flash、qwen3.8-flash），不用本地模型。</li>
+      <li>AI 只负责理解口语时段、理解指令、把排班理由说成人话、回答店长问题；<b>排班和工资始终由规则计算</b>。</li>
+      <li>AI 输出出现事实之外的数字、性别代词或不当用词即弃用；每处都标明由 AI 还是规则完成。</li>
+      <li>不使用真实员工信息；称「伙伴」，只记本人选择的辅助偏好，不写残障类别，不用怜悯或励志腔。</li>
+    </ul>
+  </section>
+</div>
+
+<div class="shots">
+  <figure><img src="截图/01_排班总览_8项核验全部通过.png" alt="店长排班页：8 项核验全部通过"><figcaption>店长：8 项核验全部通过，缺口与可顶班人选</figcaption></figure>
+  <figure><img src="截图/05_结算单_逐行明细与结算规则.png" alt="伙伴结算单：逐行明细与计算式"><figcaption>伙伴：结算单逐行计算式与结算规则</figcaption></figure>
+</div>
+
+<div class="run">
+  <section>
+    <h2>5 分钟演示</h2>
+    <ul>
+      <li>首页右上角「新手引导」：按角色一步步指到按钮，方向键翻步、Esc 退出，可随时重看。</li>
+      <li>店长看排班核验与缺口 → 点班次看「为什么这样排」→ 换班不合规被拒并说明原因。</li>
+      <li>伙伴林小禾：F2 说「上岗」→ 快进 → 「休息一下」「休息好了」「下岗」→ 当场 58.50 元。</li>
+      <li>吴子默完成吧台培训打卡 → 店长重排下周，覆盖率上升；排班问答开关 AI 各问一次。</li>
+    </ul>
+  </section>
+  <section>
+    <h2>材料</h2>
+    <ul>
+      <li><code>README.md</code> 完整说明与演示脚本</li>
+      <li><code>交付资料/截图/</code> 01–05 关键截图及补充</li>
+      <li><code>交付资料/测试记录.txt</code> 测试、核验、无障碍证据</li>
+      <li><code>交付资料/伙伴设定（虚构20人）.md</code></li>
+    </ul>
+  </section>
+</div>
+
+<footer>所有伙伴、排班、计时与工资均为虚构演示数据，不涉及任何真实员工。语音识别需 Edge 或 Chrome 并联网；也可直接打字输入指令。</footer>
+</body>
+</html>

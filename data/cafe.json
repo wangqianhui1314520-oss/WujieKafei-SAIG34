@@ -1,0 +1,50 @@
+{
+  "name": "无界咖啡馆",
+  "fictional": true,
+  "intro": "虚构的机器人咖啡馆。伙伴在家远程操控店里的机器人：门口迎宾点单、送餐到桌、吧台机械臂出杯。",
+  "open": "09:00",
+  "close": "21:00",
+  "slot": 30,
+  "stations": [
+    {
+      "id": "greet",
+      "name": "迎宾点单",
+      "robot": "迎宾点单机器人",
+      "desc": "远程操控门口的迎宾机器人：问候顾客、介绍菜单、帮顾客下单。",
+      "courses": ["basics", "etiquette", "safety"]
+    },
+    {
+      "id": "deliver",
+      "name": "送餐",
+      "robot": "送餐机器人",
+      "desc": "远程监看送餐机器人按路线把餐送到桌边，处理避让与等待。",
+      "courses": ["basics", "delivery", "safety"]
+    },
+    {
+      "id": "barista",
+      "name": "吧台机械臂",
+      "robot": "吧台机械臂",
+      "desc": "远程监看吧台机械臂按配方出杯，核对订单、处理异常。",
+      "courses": ["basics", "barista", "safety"]
+    }
+  ],
+  "rules": {
+    "minShift": 120,
+    "paidBreak": 15,
+    "forgotHours": 12,
+    "trainingPaid": true
+  },
+  "demand": [
+    {"station": "greet", "days": [0, 1, 2, 3, 4], "start": "09:00", "end": "21:00", "count": 1, "label": "工作日全天"},
+    {"station": "greet", "days": [0, 1, 2, 3, 4], "start": "11:00", "end": "14:00", "count": 1, "label": "工作日午高峰加 1 人"},
+    {"station": "greet", "days": [0, 1, 2, 3, 4], "start": "17:00", "end": "19:00", "count": 1, "label": "工作日晚高峰加 1 人"},
+    {"station": "deliver", "days": [0, 1, 2, 3, 4], "start": "11:00", "end": "14:00", "count": 1, "label": "工作日午餐送餐"},
+    {"station": "deliver", "days": [0, 1, 2, 3, 4], "start": "17:00", "end": "20:00", "count": 1, "label": "工作日晚餐送餐"},
+    {"station": "barista", "days": [0, 1, 2, 3, 4], "start": "09:00", "end": "21:00", "count": 1, "label": "工作日吧台"},
+    {"station": "greet", "days": [5, 6], "start": "09:00", "end": "21:00", "count": 1, "label": "周末全天"},
+    {"station": "greet", "days": [5, 6], "start": "11:00", "end": "19:00", "count": 1, "label": "周末客流加 1 人"},
+    {"station": "deliver", "days": [5, 6], "start": "10:00", "end": "20:00", "count": 1, "label": "周末送餐"},
+    {"station": "barista", "days": [5, 6], "start": "09:00", "end": "21:00", "count": 1, "label": "周末吧台"},
+    {"station": "barista", "days": [5, 6], "start": "12:00", "end": "17:00", "count": 1, "label": "周末下午加 1 台"}
+  ]
+}

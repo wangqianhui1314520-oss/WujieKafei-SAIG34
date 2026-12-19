@@ -1,0 +1,31 @@
+/* 34 无界咖啡 · 浅色 / 深色双主题：只覆盖配色，不改布局与业务；高对比（data-contrast="high"）优先级更高。 */
+html[data-theme="dark"]:not([data-contrast="high"]) {
+  color-scheme: dark;
+  --bg: #101613; --surface: #18211d; --text: #e8f0ea; --muted: #a0b2a8; --line: #2c3b34;
+  --primary: #5fb99e; --primary-ink: #071711; --accent: #7fd3bc; --chip: #22302a;
+  --ok: #7ed9a8; --ok-bg: #123223; --warn: #f0be6e; --warn-bg: #3a2c14;
+  --bad: #ff9c8c; --bad-bg: #3a1e19; --gap: #ffa08c; --focus: #7fb0ff;
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+html[data-theme="dark"]:not([data-contrast="high"]) body { background: var(--bg); color: var(--text); }
+html[data-theme="dark"]:not([data-contrast="high"]) body[data-role=guest] { background: radial-gradient(ellipse at 75% 42%, #1b2a24, transparent 45%), #0e1411; }
+html[data-theme="dark"]:not([data-contrast="high"]) button:not(.primary):not(.danger):not(.btn-link),
+html[data-theme="dark"]:not([data-contrast="high"]) .btn:not(.primary):not(.danger):not(.btn-link) { border-color: #3b4e45; }
+html[data-theme="dark"]:not([data-contrast="high"]) input[type=text],
+html[data-theme="dark"]:not([data-contrast="high"]) input[type=number],
+html[data-theme="dark"]:not([data-contrast="high"]) input[type=time],
+html[data-theme="dark"]:not([data-contrast="high"]) select,
+html[data-theme="dark"]:not([data-contrast="high"]) textarea { border-color: #3b4e45; }
+html[data-theme="dark"]:not([data-contrast="high"]) #open-tools { border-color: #3b4e45; }
+html[data-theme="dark"]:not([data-contrast="high"]) kbd { border-color: #3b4e45; }
+html[data-theme="dark"]:not([data-contrast="high"]) .badge-ai { background: #153029; color: #8fe0c9; border-color: #2c5a4e; }
+html[data-theme="dark"]:not([data-contrast="high"]) .tier-training { background: #153029; }
+html[data-theme="dark"]:not([data-contrast="high"]) .stations { background: rgba(24, 33, 29, 0.82); border-color: var(--line); }
+html[data-theme="dark"]:not([data-contrast="high"]) .learning-map > div:nth-child(2) { background: #182332; }
+html[data-theme="dark"]:not([data-contrast="high"]) .learning-map > div:nth-child(3) { background: #2a2316; }
+html[data-theme="dark"]:not([data-contrast="high"]) .row-muted td,
+html[data-theme="dark"]:not([data-contrast="high"]) .row-muted th { background: repeating-linear-gradient(45deg, transparent 0 8px, rgba(255, 255, 255, .04) 8px 16px); }
+html[data-theme="dark"]:not([data-contrast="high"]) .entry { background: var(--surface); border-color: var(--line); }
+html[data-theme="dark"]:not([data-contrast="high"]) #choose { background: var(--primary); border-color: var(--primary); }
+html[data-theme="dark"]:not([data-contrast="high"]) #choose .entry-text { color: #0b2a20; }
+html[data-theme="dark"]:not([data-contrast="high"]) dialog::backdrop { background: #050a08b0; }

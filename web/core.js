@@ -47,10 +47,17 @@ window.W = window.W || {};
   // ---------- 偏好（只存在本机浏览器，失败也不影响使用）----------
   var DEFAULT = { font: '100', contrast: 'normal', motion: 'normal', speak: 'auto', rate: '1' };
   W.prefs = Object.assign({}, DEFAULT);
+  // v2：改用新键保存，并清掉旧键。旧键里可能留着验收测试时点开的高对比/关闭自动朗读，
+  // 否则正式演示一打开就是黑底黄字（装饰插画在高对比下按设计隐藏），看起来像黑屏。
+  var PREF_KEY = 'wj-prefs-v2';
   function loadPrefs() {
-    try { var raw = localStorage.getItem('wj-prefs'); if (raw) Object.assign(W.prefs, JSON.parse(raw)); } catch (e) { /* 无痕模式等 */ }
+    try {
+      var raw = localStorage.getItem(PREF_KEY);
+      if (raw) Object.assign(W.prefs, JSON.parse(raw));
+      localStorage.removeItem('wj-prefs');
+    } catch (e) { /* 无痕模式等 */ }
   }
-  function savePrefs() { try { localStorage.setItem('wj-prefs', JSON.stringify(W.prefs)); } catch (e) { /* 忽略 */ } }
+  function savePrefs() { try { localStorage.setItem(PREF_KEY, JSON.stringify(W.prefs)); } catch (e) { /* 忽略 */ } }
   W.applyPrefs = function () {
     var d = document.documentElement;
     d.setAttribute('data-font', W.prefs.font);

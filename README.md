@@ -1,3 +1,53 @@
+
+# 无界咖啡 · 远程上岗排班（SAIG 2026 · #34 · T06）
+
+> 助残机器人咖啡厅的远程上岗排班：伙伴端上岗/休息/下岗打卡与结算，店长端自动排班与缺口提示；支持读屏、大字、高对比与语音指令。
+
+## 一、评委速览
+
+| 检查项 | 状态 | 说明 |
+| --- | --- | --- |
+| 📱 手机适配 | ✅ 达标 | 手机版「伙伴今天」（`交付资料/截图/08_手机版_伙伴今天.png`），`web/` 响应式 |
+| 🌗 白色 / 深色双主题 | ❌ 未做 | 现有「高对比 / 特大字」无障碍模式，但未见浅/深主题切换 |
+| 🐙 提交到 GitHub | ✅ 达标 | 即本仓库（公开） |
+| 🧾 代码管理 | ✅ 达标 | Git 历史（本轮建仓并推送），`tests/` 8 个测试文件 |
+| 🤖 AI 模型声明 | ✅ 已写明 | 只用云端模型：**OpenAI 兼容接口**，配置在 `.env`（`LLM_BASE_URL` / `LLM_API_KEY` / `LLM_MODEL`）；AI 不可用时由规则回答 |
+| 🖥️ 前后端分离 | ✅ 达标 | 前端 `web/`（`index.html`、`app.js`、`partner.js`、`manager.js`）；后端 `server.py` + `service.py` |
+| 🗄️ 数据库 | ✅ 达标 | SQLite（`store.py`、`server.py`） |
+| 🎬 演示视频 | ⚠️ 无视频 | `交付资料/截图/` 16 张 + `一页说明.html/pdf` + `测试记录.txt` |
+
+## 二、项目亮点
+
+- **排班满足每人可工作时段**：20 位虚构伙伴，自动排班 + 缺口提示 + 重新排班，`只排在本人填写的可工作时段之内`。
+- **计时结算逐行可核对**：含培训计薪、忘记下岗待确认；`payroll.py`、`checks.py` 复核。
+- **无障碍**：读屏、大字/特大字、高对比三档（截图 03/06 为证）、语音指令（上岗/休息/下岗先确认）。
+- **店长问答**：AI 理解问题、程序给出依据（截图 09），AI 关闭时由规则回答（截图 13）。
+- `qa.py`、`tests/`（`test_scheduler.py`、`test_payroll.py`、`test_intents.py`、`test_server.py`、`test_frontend.py` 等）与 `验收留档/` 可复核。
+
+## 三、文件清单与说明
+
+| 文件 / 目录 | 说明 |
+| --- | --- |
+| `README.md` | 本文件 + 原说明 |
+| `server.py` | 本机 HTTP 服务（页面 + API） |
+| `service.py` / `store.py` | 业务服务层 / SQLite 存储 |
+| `scheduler.py` | 自动排班、缺口提示、重新排班 |
+| `payroll.py` | 上岗计时与结算（培训计薪、忘记下岗待确认） |
+| `clock.py` | 时间与班次时钟 |
+| `ai.py` / `model.py` / `intents.py` / `language.py` | 云端模型调用（OpenAI 兼容）、意图识别、语音指令、多语言/文案 |
+| `checks.py` / `qa.py` | 校验与问答 |
+| `web/` | 前端：`index.html`、`app.js`、`core.js`、`ui.js`、`partner.js`（伙伴端）、`manager.js`（店长端）、`voice.js`（语音）、`tour.js`、`app.css`、`cafe.png`、`stations.png`、`favicon.svg` |
+| `data/` | 演示数据：`cafe.json`、`courses.json`、`partners.json`（20 位虚构伙伴） |
+| `tests/` | `helpers.py`、`test_ai.py`、`test_frontend.py`、`test_intents.py`、`test_language.py`、`test_payroll.py`、`test_scheduler.py`、`test_server.py` |
+| `scripts/` | `build_record.py`、`cdp.mjs`、`pdf.mjs`、`voice-check.cjs`、`walkthrough.mjs` |
+| `交付资料/` | `一页说明.html/pdf`、`测试记录.txt`、`伙伴设定（虚构20人）.csv/md`、`截图/` 16 张 |
+| `验收留档/` | `ROLLBACK.sh`、`before.js`、`restored.js`、`voice.js`、`voice.diff` |
+| `启动无界排班.cmd` / `配置AI.cmd` / `.env.example` | 启动、AI 配置示例（不含真实密钥） |
+
+---
+
+<!-- ===== 以下为原 README 正文 ===== -->
+
 # 无界咖啡馆 · 远程上岗排班
 
 **SAIG 订单 #34　助残机器人咖啡厅远程上岗排班**　｜　T06 社区与本地服务　｜　B 级 · 60 分　｜　12 月 19 日 18:00 截止
